@@ -1,0 +1,14 @@
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+!/*.py
+!/tests/
+!/tests/*.py
+!/sql/
+!/sql/*.sql
+!/docs/
+!/docs/*.md
+!/docs/results.json
+!/assets/
+!/assets/*.svg

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" aria-labelledby="title description">
+<title id="title">Pre-battle accuracy with ordinary least squares</title>
+<desc id="description">Map and patch 51.53 percent. Tanks 56.23 percent. Players 66.72 percent. Both 67.34 percent. All models include map and patch.</desc>
+<rect width="960" height="384" rx="18" fill="#10232c"/>
+<g font-family="Arial, sans-serif" fill="#f4f6ed">
+<text x="38" y="48" font-size="25" font-weight="bold">Pre-battle accuracy</text>
+<text x="918" y="47" text-anchor="end" font-size="19" fill="#b4c6cc">OLS   /   43,553 battles</text>
+<path d="M260 95V311 M400 95V311 M540 95V311 M680 95V311 M820 95V311" stroke="#35505b"/>
+<g text-anchor="middle" fill="#b4c6cc" font-size="17">
+<text x="260" y="85">50%</text><text x="400" y="85">55%</text><text x="540" y="85">60%</text><text x="680" y="85">65%</text><text x="820" y="85">70%</text>
+</g>
+<g font-size="21">
+<text x="38" y="131">Map + patch</text><text x="38" y="185">+ Tanks</text><text x="38" y="239">+ Players</text><text x="38" y="293">+ Both</text>
+</g>
+<g fill="none" stroke-width="4" stroke-linecap="round">
+<path d="M260 124H303" stroke="#94aebb"/><path d="M260 178H434.3" stroke="#ffb676"/>
+<path d="M260 232H728.3" stroke="#55d6c2"/><path d="M260 286H745.6" stroke="#55d6c2"/>
+</g>
+<circle cx="303" cy="124" r="8" fill="#94aebb"/><circle cx="434.3" cy="178" r="8" fill="#ffb676"/>
+<circle cx="728.3" cy="232" r="8" fill="#55d6c2"/><circle cx="745.6" cy="286" r="8" fill="#55d6c2"/>
+<g text-anchor="end" font-size="22" font-weight="bold">
+<text x="918" y="131">51.53%</text><text x="918" y="185">56.23%</text><text x="918" y="239">66.72%</text><text x="918" y="293" fill="#55d6c2">67.34%</text>
+</g>
+<text x="38" y="354" font-size="18" fill="#b4c6cc">Each row starts with map and patch. Draws count as Team 1 non-wins.</text>
+</g></svg>
