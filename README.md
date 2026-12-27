@@ -75,3 +75,7 @@ python study.py demo-data --demo --extended > extended-results.json
 ## Why did earlier estimates differ?
 
 A coarser linear regression used counts of top-decile players, coverage and starting hit points. It reached **61.10%**. The **67.51%** historical ensemble used additional features including player experience on specific vehicles. See [the reconstruction and limitations](docs/methods.md) for the distinction between refits and archived scores.
+
+## License
+
+The project code and documentation are available under the [MIT License](LICENSE). The [source data](docs/data.md) and third-party game assets are outside its scope.

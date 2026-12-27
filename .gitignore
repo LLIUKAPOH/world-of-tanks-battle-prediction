@@ -13,3 +13,5 @@
 !/assets/
 !/assets/*.svg
 !/requirements-extended.txt
+
+!/LICENSE
