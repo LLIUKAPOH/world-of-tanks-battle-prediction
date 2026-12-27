@@ -1,12 +1,30 @@
+<picture>
+  <source media="(max-width: 640px) and (prefers-reduced-motion: reduce)" srcset="assets/malinovka-mobile.svg#still">
+  <source media="(prefers-reduced-motion: reduce)" srcset="assets/malinovka.svg#still">
+  <source media="(max-width: 640px)" srcset="assets/malinovka-mobile.svg">
+  <img src="assets/malinovka.svg" width="100%" alt="Malinovka before the first shot. Two teams of 15 deploy. Across 199 selected battles, the mean Team 1 win estimate rises from 48.2% to 51.2% with tank models and to 66.6% with player history.">
+</picture>
+
 # Can you predict the winner before the battle starts?
 
-**Ordinary least squares got 29,330 of 43,553 battles right (67.34%).** The question was whether Team 1 would win. Adding player history to the tank lineup gave 4,842 more correct calls. Adding tanks to player history gave 270.
+**Ordinary least squares (OLS) got 29,330 of 43,553 battles right (67.34%).** The model predicted whether Team 1 would win, counting a draw as a non-win. Adding player history to the tank lineup gave 4,842 more correct calls. Adding tank models to player history gave 270.
 
-![OLS accuracy by information set, from 51.53% with map and patch to 67.34% with both blocks](assets/accuracy.svg)
+<details>
+<summary>How to read the Malinovka forecast · Why 66.6%?</summary>
+
+The map shows the most common Tier X lineup on Malinovka in this study. Each side has 4 heavy tanks, 4 medium tanks, 2 light tanks, 3 tank destroyers and 2 artillery vehicles. This combination occurred in 2,816 of 37,863 battles on the map. The markers illustrate deployment near the bases. The model never uses individual tank positions.
+
+Of 400 October test battles with that lineup on Malinovka, the combined model favoured Team 1 in 199. The animation averages three OLS estimates over those same 199 battles. The map-specific baseline for Team 1 includes a patch indicator (48.2%). Adding tank models brings the mean to 51.2%. Including player history brings it to 66.6%.
+
+Selection by the combined score makes this an illustration of a favourable matchup. The 66.6% figure is a mean prediction for this subset. The 67.34% accuracy above counts correct calls across the entire October comparison.
+
+</details>
 
 [Study design](docs/methods.md) · [Data and access](docs/data.md) · [Aggregate results](docs/results.json) · [Quickstart](#quickstart)
 
 ## What matters more?
+
+![OLS accuracy by information set, from 51.53% with map and patch to 67.34% with both blocks](assets/accuracy.svg)
 
 The sample covers 319,952 standard 15v15 battles in [Mir Tankov (Мир танков)](https://tanki.su/ru/update-1-45/), the RU PC game, across nine maps and patches 1.44–1.45. Every vehicle was Tier X and the two teams had equal counts by class. These results describe this selected sample.
 
