@@ -31,7 +31,11 @@ The top group includes complete scores at or above their patch-specific 90th per
 
 All dates are in 2026. The positive class is a Team 1 victory. The final period contains 21,071 wins, 21,754 losses and 728 draws. The constant is the global training win fraction. Every model predicts a win at a score of at least 0.5. The threshold and model settings stay fixed across both windows. Validation is a temporal stability check. The historical feature choices already reflect reuse of the October comparison.
 
-[OLS and logit](../study.py) use the same columns. OLS fits the binary response by least squares. Logit uses an unpenalized intercept and L2 regularization with alpha 1 on raw units, so shrinkage depends on scale. The combined histogram booster uses 80 iterations, 15 leaves, learning rate 0.08, L2 penalty 5 and no early stopping. We did no hyperparameter search. Combined validation accuracy was 67.06% for OLS, 67.05% for logit and 66.74% for boosting.
+[OLS and logit](../models.py) use the same columns. OLS fits the binary response by least squares. Logit uses an unpenalized intercept and L2 regularization with alpha 1 on raw units, so shrinkage depends on scale. The combined histogram booster uses 80 iterations, 15 leaves, learning rate 0.08, L2 penalty 5 and no early stopping. We did no hyperparameter search. Combined validation accuracy was 67.06% for OLS, 67.05% for logit and 66.74% for boosting.
+
+## Extended comparison
+
+The optional run uses exactly the combined columns and the same map and time splits. CatBoost fits 240 depth-six trees with learning rate 0.08 and L2 leaf regularization 8. The MLP has hidden widths 48 and 16, uses Adam with learning rate 0.001 and alpha 0.5, and runs ten epochs with batches of 512. We standardize the 30 player columns on the fitting period and clip them at eight standard deviations. The patch indicator and tank counts stay in their original units. Both models use seed 42. The blend averages logit, CatBoost and MLP probabilities with equal weights. These fixed settings give one comparison per model family. Other settings or seeds can change their order.
 
 ## Paired uncertainty and calibration
 

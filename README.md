@@ -26,6 +26,19 @@ Every row marked + includes map and patch. The constant predicts a non-win throu
 
 Player history includes experience, damage, class specialization and coverage. It can reflect vehicle choice and playing frequency. These comparisons measure predictive value, without identifying a causal effect of skill.
 
+## Do more complex models help?
+
+| Same combined inputs | Validation accuracy | October correct | October accuracy | ROC-AUC | Brier |
+|---|---:|---:|---:|---:|---:|
+| OLS | 67.06% | 29,330 | 67.34% | 0.7365 | 0.2078 |
+| Logit | 67.05% | 29,341 | 67.37% | 0.7366 | 0.2074 |
+| Histogram boosting | 66.74% | 29,157 | 66.95% | 0.7307 | 0.2096 |
+| CatBoost | 66.75% | 29,155 | 66.94% | 0.7323 | 0.2089 |
+| MLP | 66.87% | 29,141 | 66.91% | 0.7309 | 0.2096 |
+| Mean of logit, CatBoost and MLP | 67.11% | 29,273 | 67.21% | 0.7366 | 0.2074 |
+
+The blend led on validation and trailed logit by 68 calls in October. Its paired accuracy difference was −0.16 percentage points (approximate 95% interval −0.43 to +0.13). With these features and fixed settings, the extra complexity gave no clear accuracy gain.
+
 ## Quickstart
 
 Use Python 3.12. After dependency installation the demo and tests run offline. Choose a fresh output directory.
@@ -40,6 +53,24 @@ python -m unittest discover -s tests
 ```
 
 The demo creates fictional battles on two maps. It exercises the same pipeline with a lower vehicle frequency cutoff. The real snapshot and individual predictions stay private. With appropriately licensed local inputs, follow the [data instructions](docs/data.md) to reproduce the estimates. The [audit](audit.py) checks saved predictions against fresh OLS fits and recomputes historical metrics.
+
+For the optional CatBoost, MLP and ensemble comparison, run the following commands in the same environment.
+
+```sh
+python -m pip install -r requirements-extended.txt
+python study.py demo-data --demo --extended > extended-results.json
+```
+
+## Code guide
+
+| Task | Module |
+|---|---|
+| Build snapshots from [roster](sql/rosters.sql) and [history](sql/history.sql) exports | [prepare.py](prepare.py) |
+| Check inputs, aggregate team gaps and filter tanks | [features.py](features.py) |
+| Fit map-specific models on two chronological splits | [models.py](models.py) |
+| Compute metrics, calibration and paired intervals | [evaluation.py](evaluation.py) |
+| Run the study and optionally verify archived scores | [study.py](study.py) · [audit.py](audit.py) |
+| Generate offline fixtures | [demo.py](demo.py) |
 
 ## Why did earlier estimates differ?
 

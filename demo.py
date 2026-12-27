@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from study import CLASSES, STATS
+from features import CLASSES, STATS
 
 
 def generate(root):

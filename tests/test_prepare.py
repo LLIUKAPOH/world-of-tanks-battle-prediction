@@ -4,8 +4,8 @@ from tempfile import TemporaryDirectory
 
 import pandas as pd
 
+from features import features, load_battles
 from prepare import prepare
-from study import features, load_battles
 
 
 class PrepareTest(unittest.TestCase):

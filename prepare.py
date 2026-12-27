@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from study import CLASSES, STATS, WINDOWS, require
+from features import CLASSES, STATS, WINDOWS, require
 
 
 def history(h):

@@ -1,4 +1,5 @@
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -8,17 +9,15 @@ from threadpoolctl import threadpool_limits
 
 from audit import aligned
 from demo import generate
-from study import (
+from evaluation import metrics, paired, report
+from features import (
     TEST,
     VAL,
     designs,
     features,
     load_battles,
-    metrics,
-    paired,
-    report,
-    run,
 )
+from study import run
 
 
 class StudyTest(unittest.TestCase):
@@ -41,6 +40,16 @@ class StudyTest(unittest.TestCase):
         self.assertEqual(d["decisive"]["n"], 180 - d["test"]["draws"])
         self.assertEqual(self.s.constant.nunique(), 2)
         self.assertEqual(len(d["test"]["models"]), 11)
+
+    @unittest.skipUnless(find_spec("catboost"), "Optional CatBoost dependency")
+    def test_extended(self):
+        with threadpool_limits(limits=2):
+            b, s = run(self.root, 3, extended=True)
+        pd.testing.assert_frame_equal(s[self.s.columns], self.s)
+        np.testing.assert_allclose(
+            s.blend_both, (s.cat_both + s.mlp_both + s.logit_both) / 3
+        )
+        self.assertIn("blend_both vs logit_both", report(b, s)["paired"])
 
     def test_reversed_sides_and_missing_slot(self):
         r = pd.read_parquet(self.root / "rosters/field0.parquet").iloc[:60]

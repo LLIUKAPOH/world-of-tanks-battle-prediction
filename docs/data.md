@@ -15,10 +15,11 @@ Classes are AT, HT, LT, MT and SPG. Each gap is Team 1 minus Team 2. The optiona
 
 ```sh
 python study.py ../private/data > estimates.json
-python study.py ../private/data --saved ../private/scores > audited.json
+python -m pip install -r requirements-extended.txt
+python study.py ../private/data --extended --saved ../private/scores > audited.json
 ```
 
-The [published aggregate file](results.json) comes from the second command. All paths here are examples. Reproducing the exact results requires the original private snapshot. The offline demo checks the workflow independently.
+The [published aggregate file](results.json) was computed in stages using the same functions as the final command. The base and MLP scores were retained privately while CatBoost was fitted, then all metrics were computed together. All paths here are examples. Reproducing the exact results requires the original private snapshot. The offline demo checks the workflow independently.
 
 ## Reconstructing from authorized exports
 

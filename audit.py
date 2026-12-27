@@ -4,7 +4,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
-from study import paired, require, summarize
+from evaluation import paired, summarize
+from features import require
 
 
 def aligned(path, test):
